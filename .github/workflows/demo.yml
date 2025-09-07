@@ -1,0 +1,34 @@
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  combined:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Test
+        run: |
+          false
+          true
+
+  separated:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Test failure
+        run: 'false'
+
+      - name: Test success
+        run: 'true'
